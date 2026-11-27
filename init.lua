@@ -86,7 +86,7 @@ vim.pack.add({ gh('stevearc/conform.nvim') }) -- Added: formatter (prettier etc.
 -- vim.pack.add({ gh('vhyrro/luarocks.nvim') }) -- only if using magick_rock
 vim.pack.add({ gh('Civitasv/cmake-tools.nvim') })
 vim.pack.add({ gh('neovim/nvim-lspconfig') })
-
+vim.pack.add({ gh('ThePrimeagen/vim-be-good')})
 
 require('trouble').setup()
 require('nvim-ts-autotag').setup()
