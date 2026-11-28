@@ -3,8 +3,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local buf = args.buf
         local lsp = vim.lsp
         local k = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { buffer = buf }) end
-        k('n', 'gd', lsp.buf.definition)
-        k('n', 'gD', lsp.buf.declaration)
+        k('n', 'gn', lsp.buf.definition)
+        k('n', 'gN', lsp.buf.declaration)
         k('n', 'gr', lsp.buf.references)
         k('n', 'gi', lsp.buf.implementation)
         k('n', 'K', lsp.buf.hover)
