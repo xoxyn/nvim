@@ -47,15 +47,15 @@ keymap("n", "<leader>nh", ":nohl<CR>")
 keymap('n', '<leader>lg', '<cmd>LazyGit<cr>')
 keymap("n", "<leader>fR", "<cmd>FlutterRun<CR>")
 keymap("n", "<leader>fr", "<cmd>FlutterReload<CR>")
-keymap('n', '<leader>xd', "<cmd>Trouble diagnostics toggle filter.buf=0<cr>")
-keymap('n', '<leader>xw', "<cmd>Trouble diagnostics toggle<cr>")
+keymap('n', '<leader>kd', "<cmd>Trouble diagnostics toggle filter.buf=0<cr>")
+keymap('n', '<leader>kw', "<cmd>Trouble diagnostics toggle<cr>")
 keymap("n", "<leader>fq", "<cmd>FlutterQuit<CR>")
 keymap("n", "<leader>sr", "<cmd>AutoSession restore<CR>")
 keymap("n", "<leader>ss", "<cmd>AutoSession save<CR>")
 keymap("n", "<C-j>", ":m .+1<CR>==")
 keymap("n", "<C-k>", ":m .-2<CR>==")
-keymap("n", "]h", function() require("gitsigns").nav_hunk("next") end, { desc = "Next git hunk" })
-keymap("n", "[h", function() require("gitsigns").nav_hunk("prev") end, { desc = "Prev git hunk" })
+keymap("n", "[h", function() require("gitsigns").nav_hunk("next") end, { desc = "Next git hunk" })
+keymap("n", "]h", function() require("gitsigns").nav_hunk("prev") end, { desc = "Prev git hunk" })
 keymap("n", "<leader>z", "za", { desc = "Toggle fold" })
 keymap("n", "<leader>ts", function()
     if vim.b.ts_disabled then
@@ -106,7 +106,7 @@ keymap("n",
 )
 
 -- Codediff
-keymap("n", "<leader>dv", "<cmd>CodeDiff<cr>")
+keymap("n", "<leader>di", "<cmd>CodeDiff<cr>")
 keymap("n", "<leader>dh", "<cmd>CodeDiff history %<cr>")
 keymap("n", "<leader>dH", "<cmd>CodeDiff history<cr>")
 
