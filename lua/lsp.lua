@@ -58,6 +58,8 @@ vim.lsp.enable({
     'emmet_language_server', 'glsl_analyzer',
 })
 
+-- TODO: watch file error like this
+--   Error  04:27:41 PM notify.error inotify: Couldn't watch new directory /home/nyxox/Projects/farm/worker/target/release/deps/rustco8oVwR/: No such file or directory
 vim.lsp.config('rust_analyzer', {
     cmd = { 'nice', '-n', '19', 'rust-analyzer' }, -- lowest CPU priority, so your system stays responsive
     settings = {
