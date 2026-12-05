@@ -57,3 +57,24 @@ vim.lsp.enable({
     'r_language_server', 'jdtls', 'neocmake',
     'emmet_language_server', 'glsl_analyzer',
 })
+
+vim.lsp.config('rust_analyzer', {
+    cmd = { 'nice', '-n', '19', 'rust-analyzer' }, -- lowest CPU priority, so your system stays responsive
+    settings = {
+        ['rust-analyzer'] = {
+            numThreads = 4,
+            cachePriming = { numThreads = 2 },
+            checkOnSave = false,
+            check = {
+                command = 'check',       -- not 'clippy', which is much heavier
+                allTargets = false,      -- skip tests/benches/examples
+                extraArgs = { '--jobs', '2' },
+            },
+            cargo = {
+                allTargets = false,
+                extraEnv = { CARGO_BUILD_JOBS = '2' }, -- limits build scripts and dependency compiles
+                -- buildScripts = { enable = false }, -- last resort, see below
+            },
+        },
+    },
+})
