@@ -80,3 +80,15 @@ vim.lsp.config('rust_analyzer', {
         },
     },
 })
+
+-- Typst
+vim.lsp.config("tinymist", {
+  cmd = { "tinymist" },
+  filetypes = { "typst" },
+  root_markers = { ".git" },
+  settings = {
+    formatterMode = "typstyle",
+    exportPdf = "onType",
+  },
+})
+vim.lsp.enable("tinymist")

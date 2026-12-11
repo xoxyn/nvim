@@ -87,10 +87,17 @@ vim.pack.add({ gh('stevearc/conform.nvim') }) -- Added: formatter (prettier etc.
 vim.pack.add({ gh('Civitasv/cmake-tools.nvim') })
 vim.pack.add({ gh('neovim/nvim-lspconfig') })
 vim.pack.add({ gh('ThePrimeagen/vim-be-good')})
+vim.pack.add({
+    { src = gh('chomosuke/typst-preview.nvim'), version = vim.version.range('1.*') },
+})
 
 require('trouble').setup()
 require('nvim-ts-autotag').setup()
 require('dressing').setup()
+require('typst-preview').setup({
+    -- use the Arch packages instead of downloading binaries
+    debug = true,
+})
 
 require('notify').setup({
     background_colour = "#000000",
@@ -239,6 +246,19 @@ require('blink.cmp').setup({
     },
 })
 
+require('image').setup({
+    backend = "kitty",
+    processor = "magick_cli",
+    integrations = {
+        markdown = { enabled = true },
+        typst = { enabled = false },
+        neorg = { enabled = false },
+        html = { enabled = false },
+        css = { enabled = false },
+    },
+    max_height_window_percentage = 50,
+})
+
 -- conform.nvim: handles formatting for filetypes whose LSP doesn't provide it
 -- Make sure prettier is installed: npm install -g prettier
 -- Or install via Mason: :MasonInstall prettier
@@ -335,8 +355,10 @@ require('treesitter-context').setup({
 
 
 -- Parsers
-require('nvim-treesitter').install { 'rust', 'javascript', 'zig', 'lua', 'vimdoc', 'go', 'query', 'markdown', 'cpp', 'css', 'json', 'html', 'dockerfile', 'svelte', 'python', 'r', 'java', 'bash', 'yaml', 'dockerfile', 'typescript', 'tsx', 'toml', 'cmake', 'glsl', 'markdown_inline', 'regex', 'luadoc', 'vim', 'diff' }
+require('nvim-treesitter').install { 'rust', 'javascript', 'zig', 'lua', 'vimdoc', 'go', 'query', 'markdown', 'cpp', 'css', 'json', 'html', 'dockerfile', 'svelte', 'python', 'r', 'java', 'bash', 'yaml', 'dockerfile', 'typescript', 'tsx', 'toml', 'cmake', 'glsl', 'markdown_inline', 'regex', 'luadoc', 'vim', 'diff', 'typst' }
 
+-- For typst
+vim.filetype.add({ extension = { typ = "typst" } })
 
 -- For jsonl files
 vim.filetype.add({
